@@ -1,0 +1,134 @@
+@base = http://127.0.0.1:19717
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-hint-experiment
+Content-Type: application/json
+
+{
+  "options": [
+    {
+      "key": "inline",
+      "tools": [
+        "split"
+      ],
+      "min_editor": 4,
+      "complexity": 1,
+      "prerequisite": "geometry",
+      "allocation": 1
+    },
+    {
+      "key": "context-panel",
+      "tools": [
+        "split"
+      ],
+      "min_editor": 7,
+      "complexity": 2,
+      "prerequisite": "geometry",
+      "allocation": 2,
+      "external": true
+    }
+  ],
+  "baseline": "inline",
+  "ttl": 60,
+  "weight": 100,
+  "minimum": 1,
+  "ceiling": 40
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/activate-hint-experiment
+Content-Type: application/json
+
+{
+  "version": 1,
+  "expected_epoch": 0
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/register-hint-channel
+Content-Type: application/json
+
+{
+  "scope": "footpaths",
+  "key": "inline",
+  "generation": 1
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/report-editor-availability
+Content-Type: application/json
+
+{
+  "scope": "footpaths",
+  "key": "inline",
+  "generation": 1,
+  "schema": 1,
+  "seen": 90,
+  "sequence": 1,
+  "ready": true
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/register-hint-channel
+Content-Type: application/json
+
+{
+  "scope": "footpaths",
+  "key": "context-panel",
+  "generation": 1
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/report-editor-availability
+Content-Type: application/json
+
+{
+  "scope": "footpaths",
+  "key": "context-panel",
+  "generation": 1,
+  "schema": 2,
+  "seen": 90,
+  "sequence": 1,
+  "accepting": true,
+  "delay_ms": 90,
+  "schema_ok": true,
+  "external_ok": true
+}
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/assign-editor-hint
+Content-Type: application/json
+
+{
+  "scope": "footpaths",
+  "at": 100,
+  "request": "public-example",
+  "editor": "editor-49",
+  "tool": "split",
+  "editor_version": 8,
+  "tier": 3,
+  "capabilities": [
+    "geometry"
+  ],
+  "exclusive_group": "editing-assist"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "footpaths",
+  "at": 100,
+  "request": "public-example",
+  "editor": "editor-49",
+  "tool": "split",
+  "editor_version": 8,
+  "tier": 3,
+  "capabilities": [
+    "geometry"
+  ],
+  "exclusive_group": "editing-assist"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "scope": "footpaths",
+    "key": "inline",
+    "generation": 1,
+    "schema": 1,
+    "seen": 90,
+    "sequence": 1,
+    "ready": true
+  },
+  {
+    "scope": "footpaths",
+    "key": "context-panel",
+    "generation": 1,
+    "schema": 2,
+    "seen": 90,
+    "sequence": 1,
+    "accepting": true,
+    "delay_ms": 90,
+    "schema_ok": true,
+    "external_ok": true
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "action": "stage-hint-experiment",
+    "data": {
+      "options": [
+        {
+          "key": "inline",
+          "tools": [
+            "split"
+          ],
+          "min_editor": 4,
+          "complexity": 1,
+          "prerequisite": "geometry",
+          "allocation": 1
+        },
+        {
+          "key": "context-panel",
+          "tools": [
+            "split"
+          ],
+          "min_editor": 7,
+          "complexity": 2,
+          "prerequisite": "geometry",
+          "allocation": 2,
+          "external": true
+        }
+      ],
+      "baseline": "inline",
+      "ttl": 60,
+      "weight": 100,
+      "minimum": 1,
+      "ceiling": 40
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "activate-hint-experiment",
+    "data": {
+      "version": 1,
+      "expected_epoch": 0
+    },
+    "expect": {
+      "version": 1,
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-hint-channel",
+    "data": {
+      "scope": "footpaths",
+      "key": "inline",
+      "generation": 1
+    },
+    "expect": {
+      "generation": 1,
+      "enabled": true
+    }
+  },
+  {
+    "action": "report-editor-availability",
+    "data": {
+      "scope": "footpaths",
+      "key": "inline",
+      "generation": 1,
+      "schema": 1,
+      "seen": 90,
+      "sequence": 1,
+      "ready": true
+    },
+    "expect": {
+      "generation": 1,
+      "sequence": 1
+    }
+  },
+  {
+    "action": "register-hint-channel",
+    "data": {
+      "scope": "footpaths",
+      "key": "context-panel",
+      "generation": 1
+    },
+    "expect": {
+      "generation": 1,
+      "enabled": true
+    }
+  },
+  {
+    "action": "report-editor-availability",
+    "data": {
+      "scope": "footpaths",
+      "key": "context-panel",
+      "generation": 1,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "accepting": true,
+      "delay_ms": 90,
+      "schema_ok": true,
+      "external_ok": true
+    },
+    "expect": {
+      "generation": 1,
+      "sequence": 1
+    }
+  },
+  {
+    "action": "assign-editor-hint",
+    "data": {
+      "scope": "footpaths",
+      "at": 100,
+      "request": "public-example",
+      "editor": "editor-49",
+      "tool": "split",
+      "editor_version": 8,
+      "tier": 3,
+      "capabilities": [
+        "geometry"
+      ],
+      "exclusive_group": "editing-assist"
+    },
+    "expect": {
+      "epoch": 1,
+      "chosen": "context-panel"
+    }
+  },
+  {
+    "action": "report-editor-availability",
+    "data": {
+      "scope": "footpaths",
+      "key": "context-panel",
+      "generation": 2,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "accepting": true,
+      "delay_ms": 90,
+      "schema_ok": true,
+      "external_ok": true
+    },
+    "error": 409
+  },
+  {
+    "action": "log-hint-result",
+    "data": {
+      "decision": "public-example",
+      "event": "outcome-1",
+      "outcome": "hint_error",
+      "occurred": 101,
+      "at": 105
+    },
+    "expect": {
+      "key": "context-panel",
+      "version": 1,
+      "outcome": "hint_error"
+    }
+  },
+  {
+    "action": "review-feedback",
+    "data": {
+      "scope": "footpaths",
+      "at": 106
+    },
+    "expect": {
+      "circuit": [
+        "context-panel"
+      ]
+    }
+  },
+  {
+    "action": "assign-editor-hint",
+    "data": {
+      "scope": "footpaths",
+      "at": 106,
+      "request": "circuit-example",
+      "editor": "editor-49",
+      "tool": "split",
+      "editor_version": 8,
+      "tier": 3,
+      "capabilities": [
+        "geometry"
+      ],
+      "exclusive_group": "editing-assist"
+    },
+    "expect": {
+      "chosen": "inline"
+    }
+  },
+  {
+    "action": "review-attribution",
+    "data": {
+      "decision": "public-example"
+    }
+  },
+  {
+    "action": "register-hint-channel",
+    "data": {
+      "scope": "footpaths",
+      "key": "context-panel",
+      "generation": 2,
+      "enabled": false
+    },
+    "expect": {
+      "enabled": false
+    }
+  },
+  {
+    "action": "report-editor-availability",
+    "data": {
+      "scope": "footpaths",
+      "key": "context-panel",
+      "generation": 1,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "accepting": true,
+      "delay_ms": 90,
+      "schema_ok": true,
+      "external_ok": true
+    },
+    "error": 409
+  },
+  {
+    "action": "assign-editor-hint",
+    "data": {
+      "scope": "footpaths",
+      "at": 110,
+      "request": "degraded-example",
+      "editor": "editor-49",
+      "tool": "split",
+      "editor_version": 8,
+      "tier": 3,
+      "capabilities": [
+        "geometry"
+      ],
+      "exclusive_group": "editing-assist"
+    },
+    "expect": {
+      "chosen": "inline"
+    }
+  },
+  {
+    "action": "review-cohorts",
+    "data": {
+      "scope": "footpaths",
+      "from": 0,
+      "at": 120
+    }
+  }
+]

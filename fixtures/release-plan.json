@@ -1,0 +1,30 @@
+{
+  "options": [
+    {
+      "key": "inline",
+      "tools": [
+        "split"
+      ],
+      "min_editor": 4,
+      "complexity": 1,
+      "prerequisite": "geometry",
+      "allocation": 1
+    },
+    {
+      "key": "context-panel",
+      "tools": [
+        "split"
+      ],
+      "min_editor": 7,
+      "complexity": 2,
+      "prerequisite": "geometry",
+      "allocation": 2,
+      "external": true
+    }
+  ],
+  "baseline": "inline",
+  "ttl": 60,
+  "weight": 100,
+  "minimum": 1,
+  "ceiling": 40
+}
